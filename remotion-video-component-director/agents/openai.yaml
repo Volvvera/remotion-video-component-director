@@ -1,4 +1,4 @@
 interface:
-  display_name: "Remotion Motion Graphics Director V2"
-  short_description: "Select, combine, and verify Remotion components for each shot"
-  default_prompt: "Use $remotion-video-component-director to turn my voiceover and subtitles into a short motion graphics video, find suitable components, and verify the render."
+  display_name: "Remotion Motion Graphics Director V3"
+  short_description: "Direct continuous Remotion shots and layered 2.5D motion"
+  default_prompt: "Use $remotion-video-component-director to plan a continuous Remotion shot from my script, choose the right depth technique and verify the motion."
