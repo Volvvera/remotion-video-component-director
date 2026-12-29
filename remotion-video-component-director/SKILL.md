@@ -1,101 +1,50 @@
 ---
 name: remotion-video-component-director
-description: "用 Remotion 将配音、字幕或脚本制作成 MG 动画、访谈导语和产品短片，设计视觉隐喻、检索组件、编排并验证成片。"
+description: "Turn voiceovers, subtitles, or scripts into Remotion motion graphics, interview intros, and product videos. Design visual metaphors, find components, sequence shots, and verify the render."
 ---
 
-# Remotion 智能 MG 动画导演 V2
+# Remotion Motion Graphics Director V2
 
-先区分方案、试片、成片和纯字幕任务，尊重用户指定阶段。新工程在空目录用 npx remotion-ui@latest init 项目名，已有工程沿用配置。需要 Node、npm、中文字体和渲染浏览器；本 Skill 不附带运行依赖。先核对实际工程和素材，不依赖作者机器路径。
+Respect the requested stage: plan, test clip, finished video, or subtitles only. Inspect the actual project and assets first. Keep existing settings. For a new project, run `npx remotion-ui@latest init my-video` in an empty directory. The skill does not bundle Node.js, npm, a rendering browser, or fonts. Check font coverage for Chinese text.
 
-## 九步流程的四项验收条件
+Read the [component catalog](references/component-catalog.md) before selecting components. Its three entries describe the original project. Verify local files and exports on each machine.
 
-1. 导演（步骤1至3）：读音频长度和字幕时间，按语义合并碎句，按动作拆长句。每镜先写“观众要看懂什么 → 可见主体 → 起态、动作、落态 → 下一镜承接”。例如“兴起”让单栋楼长成楼群，“是否只为套利”让楼与金币在秤上摇摆，保留疑问。不得编造数据、受访者或因果。除纯文字任务，隐藏字幕后仍要看见事件，只有文字换页、背景漂移算未设计。
-2. 检索（步骤4）：先查本地实现，再按动作和对象查 remotion-ui list/view 与 remotion-bits find/fetch。先排除输入不支持、时长不足、授权不明或语义误导的候选，再评分；注明命中、缺口和改造成本。需要时按项目范围安装单项并核验导出。无匹配或离线时用 SVG、路径、蒙版和帧插值；只有需要真实空间时再考虑三维。
-3. 动画（步骤5至6）：限制的是视觉焦点，不是绘图零件数。以配音重音定动作终点，错开次要元素，用同一物件、方向或形状承接。保留原声和原字幕，字幕独立分层，起止按实际 fps 换算，区间左闭右开；末帧向上取整。避免相邻镜头只换字。
-4. 质检（步骤7至9）：先看动作前中后与切点，再从导出视频解码连续帧，遮住字幕静音复述事件；不能辨认则重画主体或调整节奏并复测。核对音轨、首尾、字幕与原稿、遮挡及闪帧。区分抽帧、完整播放和听审，未做的不报通过。用 npx remotion render src/index.ts 实际合成名 out/新文件名.mp4 导出，不覆盖旧版。
+## Nine-step workflow
 
-用这个 Skill 时，不要先随意挑一个“看起来酷”的组件。先把视频需求拆成镜头，再为每个镜头确定内容类型、叙事目的、运动方式、视觉气质、素材和时长，最后按能力标签匹配组件。
+### Direction
 
-## 组件目录
+1. **Define the deliverable.** Identify audience, brand tone, assets, dimensions, frame rate, duration, and output format. If unspecified, assume 1920x1080 at 30 fps and state the assumption.
+2. **Build a shot list.** Check audio length and subtitle timings. Merge fragments by meaning and split longer sentences by action. Record shot ID, start and end times, copy, visuals, purpose, tone, assets, framing, and notes. For each shot, describe what viewers should understand, the visible subject, its starting state, action, final state, and connection to the next shot.
+3. **Tag the visual task.** Identify content (text, image, video, product, data, logo, background, transition), intent (introduce, emphasize, compare, explain, connect, close), motion, mood, asset count, copy length, time, aspect ratio, and performance limits. Show growth by turning one building into a skyline. Show a question about arbitrage by weighing a building against coins without resolving the question. Never invent figures, interviewees, or causal claims. Except for text-only work, changing text or drifting backgrounds alone do not count as visual storytelling.
 
-作者工程有 3 个本地组件。先读 [references/component-catalog.md](references/component-catalog.md)，换机先核对文件；目录不是安装证明。
+### Component discovery
 
-## 工作流程
+4. **Match capabilities to the shot.** Inspect local implementations, then search by subject and action. Examples:
 
-### 1. 先确认交付目标
+   ```bash
+   npx remotion-ui@latest list
+   npx remotion-ui@latest view ecosystem-orbit
+   npx remotion-bits find "text reveal" --tag text --limit 5
+   npx remotion-bits fetch bit-fade-in --json
+   ```
 
-明确画幅、帧率、总时长、受众、品牌气质、素材类型和输出格式。没有这些信息时，采用项目默认：1920×1080、30fps，并把假设写出来。
+   Search results are not installed components. Exclude candidates with unsupported inputs, insufficient time, unclear usage rights, or misleading visuals. Score remaining candidates on meaning (40%), mood (25%), asset fit (15%), timing (10%), and complexity (10%). Explain matches, gaps, adaptation costs, and rejections. Install individual items only within scope and verify exports. Offline or without a good match, use SVG paths, masks, and frame interpolation. Reserve 3D for meaningful spatial relationships.
 
-### 2. 把脚本拆成镜头表
+### Animation
 
-每个镜头至少记录：镜号、开始/结束时间、文案、画面内容、镜头目的、视觉气质、素材、景别/构图和备注。不要把一整段旁白直接当成一个镜头。
+5. **Control attention.** Default to one primary component, one optional supporting component, and at most one transition per shot. Limit competing focal points, not drawing primitives. Favor StaggeredFadeUp or FadeIn for short titles. Consider Carousel3D for multiple images only after adapting its input. Use static layouts, charts, or grouped reveals for dense specifications and long passages. Avoid distracting 3D, glitches, and rapid particles in serious interviews.
+6. **Build the composition.** Register with `Composition`, schedule with `Sequence`, and layer with `AbsoluteFill`. Use deterministic frame logic such as `useCurrentFrame()`, `interpolate()`, and `spring()`. Avoid wall-clock time and `Math.random()`. Land actions on spoken accents, offset secondary motion, and connect shots through shape, direction, or a recurring object. Preserve narration and subtitle wording. Keep captions separate, convert timestamps at the actual fps, use inclusive starts and exclusive ends, and round total frame count up.
 
-### 3. 为镜头建立需求标签
+### Quality control
 
-按以下顺序判断：
+7. **Preview keyframes and a short clip.** Inspect each action before, during, and after motion, including cuts. Check legibility, cropping, rhythm, repeated layouts, visual hierarchy, colors, and fonts. Redesign shots that only change the wording.
+8. **Check and render.** Run the project checks below. For a finished video, substitute the actual entry point, composition ID, and a fresh output filename. Preserve previous versions.
 
-1. 内容类型：文字、图片、视频、产品卡片、数据、Logo、背景或转场。
-2. 叙事目的：出现、强调、介绍、展示、对比、解释、承接或收束。
-3. 运动方式：淡入、上移、逐词、缩放、旋转、打字、分屏或转场。
-4. 气质：正式、科技、高端、温暖、纪实、活泼或极简。
-5. 资源约束：素材数量、文字长度、镜头时长、画幅和性能预算。
+   ```bash
+   npx tsc --noEmit
+   npm run build
+   npx remotion render src/index.ts CompositionId out/new-video.mp4
+   ```
 
-### 4. 匹配组件，而不是凭感觉选
-
-用组件的 `类型`、`用途`、`运动方式`、`适合的气质`、`输入内容`、`建议时长`、`复杂程度` 和 `不适合的情况` 做匹配。优先选择语义和素材都匹配的组件；不匹配时宁可用基础 Remotion API 编写简单动画，也不要强行套用复杂组件。
-
-推荐评分：语义匹配 40%、气质匹配 25%、素材匹配 15%、时长匹配 10%、复杂度匹配 10%。输出候选组件、最终选择和排除理由。
-
-### 5. 控制镜头复杂度
-
-一个镜头默认只用 1 个主组件，必要时加 1 个辅助组件和 0/1 个转场。文字镜头优先保持可读；正式或纪实内容避免不必要的 3D、故障和高频粒子效果。
-
-### 6. 生成 Composition
-
-使用 `Composition` 注册视频，用 `Sequence` 安排时间，用 `AbsoluteFill` 管理图层。所有动画必须由 `useCurrentFrame()`、`interpolate()`、`spring()` 等确定性逻辑驱动，禁止 `Math.random()` 和不可复现的时间逻辑。
-
-### 7. 先做关键帧和短样片验证
-
-至少检查：文字是否完整、是否被裁切、节奏是否合适、前后镜头是否重复、组件是否喧宾夺主、颜色和字体是否符合品牌。不要只根据文件存在或命令返回成功就报告完成。
-
-### 8. 通过项目检查
-
-在项目目录执行：
-
-```bash
-npx tsc --noEmit
-npm run build
-```
-
-需要成片时再执行 `npx remotion render`，并确认实际输出文件存在且可播放。
-
-### 9. 交付选择依据
-
-交付时说明：镜头使用了哪些组件、每个组件为什么适合、关键参数是什么、哪些内容是默认假设、验证是否通过。组件搜索可使用 `npx remotion-ui@latest list` 和 `npx remotion-bits find "..."`，但搜索结果不等于已安装。
-
-## 常用决策规则
-
-- 品牌标题、口号、短句：优先 `StaggeredFadeUp` 或 `FadeIn`。
-- 多张产品/图片/作品卡片：考虑 `Carousel3D`，但需要足够时长和清晰素材。
-- 长段落、密集参数、严肃采访：不要使用逐词动画或 3D 轮播；改用静态排版、分段出现或数据组件。
-- 一个镜头同时出现大量效果时，先减少效果，再考虑添加组件。
-- 找不到合适组件时，记录“未匹配”原因，使用基础 Remotion API 做最小可靠实现。
-
-## 输出格式
-
-为每个镜头输出：
-
-```text
-镜头编号 / 时长
-镜头目标
-内容和素材
-需求标签
-主组件
-辅助组件（如有）
-关键参数
-选择理由
-排除的候选及理由
-验证结果
-```
-
-不要在未验证时声称已经渲染、安装或完成交付。
+   Verify playback and decode consecutive frames from the export. With captions hidden and sound muted, describe the visible events. If unclear, redraw or retime and retest. Check the audio track, opening and closing frames, captions against the script, occlusion, and flashes.
+9. **Report decisions and evidence.** For each shot, give ID, duration, goal, content, assets, tags, primary and supporting components, parameters, selection rationale, rejected alternatives, and verification results. State assumptions. Distinguish frame sampling, full playback, and listening checks. Never claim unverified installation, rendering, or delivery.
