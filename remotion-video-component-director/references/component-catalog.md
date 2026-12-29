@@ -76,6 +76,18 @@ File: `src/remotion/bits/Carousel3D.tsx`
 
 The current frame determines the angle. Sine and cosine place cards around a circle in horizontal position and depth. A full turn takes 10 seconds. Add image support and a card background before showing products. Avoid this effect for one image, long copy, or shots under four seconds.
 
+## 4. Scene3D and Step
+
+Import both from `remotion-bits` when available. Use direct Step children as camera targets in a common space. Set x, y, z and duration in frames per step. In the inspected implementation the move starts at the destination step's first frame. Allow room for transitionDuration and any intended hold. Prefer this for guided stops, not an uninterrupted fly-through. These are transformed planes, not reconstructed meshes.
+
+## 5. StepResponsive
+
+Import from `remotion-bits` inside Scene3D. Keep one persistent child outside the individual steps. For two steps try `steps={[{x: 0, scale: 1}, {x: 240, scale: 0.45}]}` on StepResponsive around a single element. Check the projected position: camera and subject transforms can compound. This changes presentation, not path topology.
+
+## 6. DepthStage
+
+Bundled [TSX template](../assets/DepthStage.tsx), not an npm dependency. Copy into the target Remotion source tree. Supply aligned, full-frame layers back to front, with transparent upper layers. See the [continuous camera example](camera.md). Use instead of stacking two independent camera rigs.
+
 ## Selection examples
 
 - **Two-second formal slogan:** Choose StaggeredFadeUp or FadeIn. There are no cards to display, and rotation competes with the message.
